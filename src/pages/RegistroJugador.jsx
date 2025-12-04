@@ -14,6 +14,8 @@ export default function RegistroJugador() {
     categoria: "",
     celular: "",
     email: "",
+    posicion: "", // posición seleccionada
+    password: "", // nueva contraseña
   });
 
   const handleChange = (e) =>
@@ -23,7 +25,7 @@ export default function RegistroJugador() {
     e.preventDefault();
 
     // Validación básica
-    if (!form.nombre || !form.apellido || !form.email) {
+    if (!form.nombre || !form.apellido || !form.email || !form.posicion || !form.password) {
       alert("Completa todos los campos obligatorios.");
       return;
     }
@@ -35,7 +37,7 @@ export default function RegistroJugador() {
       });
 
       alert("Jugador registrado con éxito.");
-      navigate("/");
+      navigate("/jugador-login"); // redirige al login de jugadores
     } catch (error) {
       console.error(error);
       alert("Error al registrar jugador.");
@@ -107,6 +109,33 @@ export default function RegistroJugador() {
           type="email"
           placeholder="Email"
           value={form.email}
+          onChange={handleChange}
+        />
+
+        <select
+          className="w-full p-2 border rounded"
+          name="posicion"
+          value={form.posicion}
+          onChange={handleChange}
+        >
+          <option value="">Selecciona posición</option>
+          <option value="Medio Scrum">Medio Scrum</option>
+          <option value="Apertura">Apertura</option>
+          <option value="Centro">Centro</option>
+          <option value="Wing">Wing</option>
+          <option value="Fullback">Fullback</option>
+          <option value="Hooker">Hooker</option>
+          <option value="Pilar">Pilar</option>
+          <option value="Segunda">Segunda</option>
+          <option value="Tercera">Tercera</option>
+        </select>
+
+        <input
+          className="w-full p-2 border rounded"
+          name="password"
+          type="password"
+          placeholder="Contraseña"
+          value={form.password}
           onChange={handleChange}
         />
 
